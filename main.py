@@ -7,9 +7,6 @@ output = export_ods_to_csv(Path("data/svensk_ord.ods"))
 decks = []
 
 for csv in output.iterdir():
-    # if "verb" in csv.stem:
-    #     pass
-    # else:
     words = from_csv(csv)
 
     deck_name = csv.stem.replace('-', '::')
@@ -28,7 +25,7 @@ for csv in output.iterdir():
             deck_sw_en.add_note(genanki.Note(**word.anki_note()))
             deck_en_sw.add_note(genanki.Note(**word.anki_note(True)))
         else:
-            print(f"Word {word.q} from {csv.stem} is not in in lexicon")
+            print(f"Word {word.swedish} from {csv.stem} is not in in lexicon")
 
     decks.append(deck_sw_en)
     decks.append(deck_en_sw)
