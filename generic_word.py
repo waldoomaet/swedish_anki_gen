@@ -6,6 +6,7 @@ import csv
 
 OUTPUT_DIR = Path("media")
 
+
 class GenericWord():
     def __init__(self,
                  swedish: str,
@@ -74,8 +75,8 @@ class Verb(GenericWord):
         if reversed:
             return super().anki_note(reversed)
         model = VERB_MODEL
-        fields = [self.swedish, self.present,
-                  self.preteritum, self.supinum, self.imperative, self.english]
+        fields = [self.swedish] + ["{{c"+str(i + 1)+"::"+str(e)+"}}" for i, e in enumerate([self.present,
+                                                                                           self.preteritum, self.supinum, self.imperative, self.english])]
         if self.media:
             model = VERB_MODEL_WITH_MEDIA
             fields.append(f"[sound:{self.media.name}]")
@@ -87,7 +88,8 @@ class Verb(GenericWord):
     @staticmethod
     def from_row(row):
         english = LEXICON.get(row[0], [])
-        english = [trans for trans in english if 'dtrn' in trans and trans['gr'] == 'vb']
+        english = [
+            trans for trans in english if 'dtrn' in trans and trans['gr'] == 'vb']
         if english:
             return [Verb(
                 row[0],

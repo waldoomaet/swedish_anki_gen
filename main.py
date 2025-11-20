@@ -32,4 +32,4 @@ for csv in output.iterdir():
 
 my_package = genanki.Package(decks)
 my_package.media_files = map(str, OUTPUT_DIR.iterdir())
-my_package.write_to_file('anki-desktop-docker/anki_data/output.apkg')
+my_package.write_to_file('output.apkg')

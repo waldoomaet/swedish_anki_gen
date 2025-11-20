@@ -19,6 +19,7 @@ GENERIC_WORD_MODEL_WITH_FIELDS = genanki.Model(
 VERB_MODEL = genanki.Model(
     2029439462,
     'Verb Model With Fields',
+    model_type=genanki.Model.CLOZE,
     fields=[
         {'name': 'Infinitive'},
         {'name': 'Present'},
@@ -32,27 +33,48 @@ VERB_MODEL = genanki.Model(
             'name': 'Verb Model with Fields',
             'qfmt': """
             {{Infinitive}} <br>
-            Engelska: {{type:English}} <br>
-            Presens: {{type:Present}} <br>
-            Preteritum: {{type:Preteritum}}<br>
-            Supinum: {{type:Supinum}}<br>
-            Imperative: {{type:Imperative}}
+            {{#c1}}
+              Presens: {{type:cloze:Present}} <br>
+            {{/c1}}
+            {{#c2}}
+              Preteritum: {{type:cloze:Preteritum}}<br>
+            {{/c2}}
+            {{#c3}}
+              Supinum: {{type:cloze:Supinum}}<br>
+            {{/c3}}
+            {{#c4}}
+              Imperative: {{type:cloze:Imperative}}
+            {{/c4}}
+            {{#c5}}
+              Engelska: {{type:cloze:English}} <br>
+            {{/c5}}
             """,
             'afmt': """
             {{Infinitive}}<hr id="answer">
-            Engelska: {{type:English}} <br>
-            Presens: {{type:Present}} <br>
-            Preteritum: {{type:Preteritum}}<br>
-            Supinum: {{type:Supinum}}<br>
-            Imperative: {{type:Imperative}}
+            {{#c1}}
+              Presens: {{type:cloze:Present}} <br>
+            {{/c1}}
+            {{#c2}}
+              Preteritum: {{type:cloze:Preteritum}}<br>
+            {{/c2}}
+            {{#c3}}
+              Supinum: {{type:cloze:Supinum}}<br>
+            {{/c3}}
+            {{#c4}}
+              Imperative: {{type:cloze:Imperative}}
+            {{/c4}}
+            {{#c5}}
+              Engelska: {{type:cloze:English}} <br>
+            {{/c5}}
             """,
         },
-    ]
+    ],
 )
 
 VERB_MODEL_WITH_MEDIA = genanki.Model(
     1991822322,
     'Verb Model With Fields With Media',
+    model_type=genanki.Model.CLOZE,
     fields=[
         {'name': 'Infinitive'},
         {'name': 'Present'},
@@ -67,19 +89,39 @@ VERB_MODEL_WITH_MEDIA = genanki.Model(
             'name': 'Verb Model With Fields With Media',
             'qfmt': """
             {{Infinitive}}<br>{{MyMedia}} <br>
-            Engelska: {{type:English}} <br>
-            Presens: {{type:Present}} <br>
-            Preteritum: {{type:Preteritum}}<br>
-            Supinum: {{type:Supinum}}<br>
-            Imperative: {{type:Imperative}}
+            {{#c1}}
+              Presens: {{type:cloze:Present}} <br>
+            {{/c1}}
+            {{#c2}}
+              Preteritum: {{type:cloze:Preteritum}}<br>
+            {{/c2}}
+            {{#c3}}
+              Supinum: {{type:cloze:Supinum}}<br>
+            {{/c3}}
+            {{#c4}}
+              Imperative: {{type:cloze:Imperative}}
+            {{/c4}}
+            {{#c5}}
+              Engelska: {{type:cloze:English}} <br>
+            {{/c5}}
             """,
             'afmt': """
             {{Infinitive}}<hr id="answer">
-            Engelska: {{type:English}} <br>
-            Presens: {{type:Present}} <br>
-            Preteritum: {{type:Preteritum}}<br>
-            Supinum: {{type:Supinum}}<br>
-            Imperative: {{type:Imperative}}
+            {{#c1}}
+              Presens: {{type:cloze:Present}} <br>
+            {{/c1}}
+            {{#c2}}
+              Preteritum: {{type:cloze:Preteritum}}<br>
+            {{/c2}}
+            {{#c3}}
+              Supinum: {{type:cloze:Supinum}}<br>
+            {{/c3}}
+            {{#c4}}
+              Imperative: {{type:cloze:Imperative}}
+            {{/c4}}
+            {{#c5}}
+              Engelska: {{type:cloze:English}} <br>
+            {{/c5}}
             """,
         },
     ]
